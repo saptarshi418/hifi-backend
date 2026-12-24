@@ -1,0 +1,17 @@
+
+# Build files
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Development configuration and secrets
+appsettings.Development.json
+.env
+.env.*
+
+# Logs
+*.log
