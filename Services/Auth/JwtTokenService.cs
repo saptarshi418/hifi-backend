@@ -1,4 +1,5 @@
-﻿using Core.Entities;
+﻿using Core.Data;
+using Core.Entities;
 using Core.IServices.IAuth;
 using Core.Settings;
 using Microsoft.Extensions.Options;
@@ -13,10 +14,13 @@ namespace Core.Services.Auth
 {
     public class JwtTokenService : ITokenService
     {
-        private readonly JwtSettings _jwtSettings;  
-        public JwtTokenService(IOptions<JwtSettings> options)
+        private readonly JwtSettings _jwtSettings;
+        private readonly AppDbContext _context;
+
+        public JwtTokenService(IOptions<JwtSettings> options , AppDbContext context)
         {
             _jwtSettings = options.Value;
+            _context = context;
         }
 
         public string CreateToken(User user)
@@ -48,5 +52,8 @@ namespace Core.Services.Auth
             return new JwtSecurityTokenHandler().WriteToken(token);
 
         }
+
+
+        
     }
 }

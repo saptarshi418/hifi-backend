@@ -12,6 +12,6 @@ obj/
 appsettings.Development.json
 .env
 .env.*
-
+z
 # Logs
 *.log

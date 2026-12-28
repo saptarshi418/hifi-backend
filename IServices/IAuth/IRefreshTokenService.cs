@@ -6,8 +6,10 @@ namespace Core.IServices.IAuth
     {
         Task<string> CreateAsync(User user);
 
-        Task<bool> VerifyAsync(Guid userId, string refreshtoken);
+        Task<Guid?> VerifyAsync(string refreshtoken);
 
-        //Task RevokeAsync(Guid useId, string refreshtoken);
+
+
+        Task<bool> RevokeAsync(string refreshToken);
     }
 }
